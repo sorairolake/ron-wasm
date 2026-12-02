@@ -18,5 +18,11 @@
   },
   deno: {
     extends: [":maintainLockFilesWeekly"],
+    packageRules: [
+      {
+        matchDatasources: ["npm"],
+        enabled: false,
+      },
+    ],
   },
 }
