@@ -11,33 +11,33 @@ use wasm_bindgen_test::wasm_bindgen_test;
 fn integer() {
     {
         let value = ron_wasm::parse("42").map_err(JsValue::from).unwrap();
-        assert_eq!(value, JsValue::from(42));
+        assert_eq!(value, 42.into());
     }
 
     {
         let value = ron_wasm::parse("-2_147_483_648")
             .map_err(JsValue::from)
             .unwrap();
-        assert_eq!(value, JsValue::from(i32::MIN));
+        assert_eq!(value, i32::MIN.into());
     }
     {
         let value = ron_wasm::parse("2_147_483_647")
             .map_err(JsValue::from)
             .unwrap();
-        assert_eq!(value, JsValue::from(i32::MAX));
+        assert_eq!(value, i32::MAX.into());
     }
 
     {
         let value = ron_wasm::parse("-9007199254740991")
             .map_err(JsValue::from)
             .unwrap();
-        assert_eq!(value, JsValue::from(-9_007_199_254_740_991.0));
+        assert_eq!(value, -9_007_199_254_740_991.0.into());
     }
     {
         let value = ron_wasm::parse("9007199254740991")
             .map_err(JsValue::from)
             .unwrap();
-        assert_eq!(value, JsValue::from(9_007_199_254_740_991.0));
+        assert_eq!(value, 9_007_199_254_740_991.0.into());
     }
 }
 
@@ -47,13 +47,13 @@ fn binary() {
         let value = ron_wasm::parse("0b1111111111111111111111111111111")
             .map_err(JsValue::from)
             .unwrap();
-        assert_eq!(value, JsValue::from(i32::MAX));
+        assert_eq!(value, i32::MAX.into());
     }
     {
         let value = ron_wasm::parse("0b111_1111_1111_1111_1111_1111_1111_1111")
             .map_err(JsValue::from)
             .unwrap();
-        assert_eq!(value, JsValue::from(i32::MAX));
+        assert_eq!(value, i32::MAX.into());
     }
 }
 
@@ -63,13 +63,13 @@ fn octal() {
         let value = ron_wasm::parse("0o17777777777")
             .map_err(JsValue::from)
             .unwrap();
-        assert_eq!(value, JsValue::from(i32::MAX));
+        assert_eq!(value, i32::MAX.into());
     }
     {
         let value = ron_wasm::parse("0o17_777_777_777")
             .map_err(JsValue::from)
             .unwrap();
-        assert_eq!(value, JsValue::from(i32::MAX));
+        assert_eq!(value, i32::MAX.into());
     }
 }
 
@@ -79,26 +79,26 @@ fn hex() {
         let value = ron_wasm::parse("0x7fffffff")
             .map_err(JsValue::from)
             .unwrap();
-        assert_eq!(value, JsValue::from(i32::MAX));
+        assert_eq!(value, i32::MAX.into());
     }
     {
         let value = ron_wasm::parse("0x7fff_ffff")
             .map_err(JsValue::from)
             .unwrap();
-        assert_eq!(value, JsValue::from(i32::MAX));
+        assert_eq!(value, i32::MAX.into());
     }
 
     {
         let value = ron_wasm::parse("0x7FFFFFFF")
             .map_err(JsValue::from)
             .unwrap();
-        assert_eq!(value, JsValue::from(i32::MAX));
+        assert_eq!(value, i32::MAX.into());
     }
     {
         let value = ron_wasm::parse("0x7FFF_FFFF")
             .map_err(JsValue::from)
             .unwrap();
-        assert_eq!(value, JsValue::from(i32::MAX));
+        assert_eq!(value, i32::MAX.into());
     }
 }
 
@@ -108,7 +108,7 @@ fn float() {
         let value = ron_wasm::parse("3.141592653589793")
             .map_err(JsValue::from)
             .unwrap();
-        assert_eq!(value, JsValue::from(f64::consts::PI));
+        assert_eq!(value, f64::consts::PI.into());
     }
 
     {
@@ -117,11 +117,11 @@ fn float() {
     }
     {
         let value = ron_wasm::parse("inf").map_err(JsValue::from).unwrap();
-        assert_eq!(value, JsValue::from(f64::INFINITY));
+        assert_eq!(value, f64::INFINITY.into());
     }
     {
         let value = ron_wasm::parse("-inf").map_err(JsValue::from).unwrap();
-        assert_eq!(value, JsValue::from(f64::NEG_INFINITY));
+        assert_eq!(value, f64::NEG_INFINITY.into());
     }
 }
 
@@ -131,41 +131,41 @@ fn exp() {
         let value = ron_wasm::parse("-1.7976931348623157e308")
             .map_err(JsValue::from)
             .unwrap();
-        assert_eq!(value, JsValue::from(f64::MIN));
+        assert_eq!(value, f64::MIN.into());
     }
 
     {
         let value = ron_wasm::parse("-1.7976931348623157E308")
             .map_err(JsValue::from)
             .unwrap();
-        assert_eq!(value, JsValue::from(f64::MIN));
+        assert_eq!(value, f64::MIN.into());
     }
 
     {
         let value = ron_wasm::parse("1.7976931348623157e308")
             .map_err(JsValue::from)
             .unwrap();
-        assert_eq!(value, JsValue::from(f64::MAX));
+        assert_eq!(value, f64::MAX.into());
     }
 
     {
         let value = ron_wasm::parse("1.7976931348623157E308")
             .map_err(JsValue::from)
             .unwrap();
-        assert_eq!(value, JsValue::from(f64::MAX));
+        assert_eq!(value, f64::MAX.into());
     }
 }
 
 #[wasm_bindgen_test]
 fn string() {
     let value = ron_wasm::parse(r#""RON""#).map_err(JsValue::from).unwrap();
-    assert_eq!(value, JsValue::from("RON"));
+    assert_eq!(value, "RON".into());
 }
 
 #[wasm_bindgen_test]
 fn character() {
     let value = ron_wasm::parse(r"'a'").map_err(JsValue::from).unwrap();
-    assert_eq!(value, JsValue::from("a"));
+    assert_eq!(value, "a".into());
 }
 
 #[wasm_bindgen_test]
@@ -184,7 +184,7 @@ fn boolean() {
 fn optional() {
     {
         let value = ron_wasm::parse("Some(42)").map_err(JsValue::from).unwrap();
-        assert_eq!(value, JsValue::from(42));
+        assert_eq!(value, 42.into());
     }
     {
         let value = ron_wasm::parse("None").map_err(JsValue::from).unwrap();
