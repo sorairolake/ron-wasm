@@ -103,9 +103,7 @@ fn hex() {
 #[wasm_bindgen_test]
 fn float() {
     {
-        let value = ron_wasm::parse("0.5")
-            .map_err(JsValue::from)
-            .unwrap();
+        let value = ron_wasm::parse("0.5").map_err(JsValue::from).unwrap();
         assert_eq!(value, JsValue::from(0.5));
     }
 
